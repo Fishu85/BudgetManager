@@ -13,6 +13,8 @@ import androidx.navigation.compose.rememberNavController
 import com.example.budgetmanager.auth.AuthViewModel
 import com.example.budgetmanager.auth.ui.LoginScreen
 import com.example.budgetmanager.home.ui.HomeScreen
+import com.example.budgetmanager.nav.ui.AppTopBar
+import com.example.budgetmanager.nav.ui.BottomNavBar
 import com.example.budgetmanager.ui.theme.Background
 
 @Composable
@@ -33,12 +35,12 @@ fun AppNavHost() {
         containerColor = Background,
         topBar = {
             if (!hideTopBottomBar) {
-                // AppTopBar(nav)
+                AppTopBar(nav)
             }
         },
         bottomBar = {
             if (!hideTopBottomBar) {
-                // BottomNavBar(nav)
+                BottomNavBar(nav)
             }
         }
     ) { padding ->
