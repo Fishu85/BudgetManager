@@ -2,10 +2,12 @@ package com.example.budgetmanager.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Background = Color(0xFF003030)
+val Foreground = Color(0xFF0C5555)
+val Foreground2 = Color(0xFF003C3C)
+val Image = Color(0xFFA3CDCD)
+val Text1 = Color(0xFFA3CDCD)
+val Text2 = Color(0xFFFFFFFF)
+val ValuePlus = Color(0xFF00FF00)
+val ValueMinus = Color(0xFFFF5353)
+val ValueNeutral = Color(0xFFC2C2C2)
