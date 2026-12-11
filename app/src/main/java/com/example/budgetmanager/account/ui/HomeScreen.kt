@@ -3,8 +3,10 @@ package com.example.budgetmanager.account.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -29,6 +31,9 @@ import com.example.budgetmanager.account.AccountViewModel
 import com.example.budgetmanager.auth.AuthViewModel
 import com.example.budgetmanager.ui.theme.Foreground
 import com.example.budgetmanager.ui.theme.Text1
+import com.example.budgetmanager.ui.theme.ValueMinus
+import com.example.budgetmanager.ui.theme.ValuePlus
+import java.util.Locale
 
 @Composable
 fun HomeScreen(
@@ -38,6 +43,9 @@ fun HomeScreen(
 ) {
     val uiState by accountVm.uiState.collectAsState()
     var showDialog by remember { mutableStateOf(false) }
+
+    val totalBalanceColor = if (uiState.totalBalance >= 0) ValuePlus else ValueMinus
+    val formattedTotalBalance = String.format(Locale("pl", "PL"), "%.2f zł", uiState.totalBalance)
 
     LaunchedEffect(uiState.isAccountAdded) {
         if (uiState.isAccountAdded) {
@@ -58,7 +66,7 @@ fun HomeScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .weight(8f),
+                    .weight(6f),
                 verticalArrangement = Arrangement.Center
             ) {
                 Text("Brak kont. Kliknij '+', aby utworzyć konto",
@@ -106,6 +114,25 @@ fun HomeScreen(
                     fontWeight = FontWeight.Bold,
                     fontSize = 48.sp)
             }
+        }
+
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(2f),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("Środki łącznie:",
+                color = Text1,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp)
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(formattedTotalBalance,
+                color = totalBalanceColor,
+                fontWeight = FontWeight.Bold,
+                fontSize = 48.sp)
         }
 
     }

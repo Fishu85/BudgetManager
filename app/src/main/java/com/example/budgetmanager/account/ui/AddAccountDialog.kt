@@ -86,7 +86,7 @@ fun AddAccountDialog(
         TextField(
             value = balance,
             onValueChange = { balance = it },
-            label = { Text("Kwota początkowa")},
+            label = { Text("Kwota początkowa (zł)")},
             singleLine = true,
             colors = TextFieldDefaults.colors(
                 unfocusedContainerColor = Background,

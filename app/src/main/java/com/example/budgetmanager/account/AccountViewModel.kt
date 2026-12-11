@@ -28,7 +28,13 @@ class AccountViewModel(
                     }
                 }
                 .collect { accountList ->
-                    _uiState.update { it.copy(accounts = accountList) }
+                    val total = accountList.sumOf { it.balance }
+                    _uiState.update {
+                        it.copy(
+                            accounts = accountList,
+                            totalBalance = total
+                        )
+                    }
                 }
         }
     }
